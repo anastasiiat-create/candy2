@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄Christmas Candy🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #b30000, #660000);
+    color: white;
+    overflow-x: hidden;
+}
+h1, h2 {
+    text-align: center;
+}
+
+/* ❄️ Snow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: snow 10s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+}
+@keyframes snow {
+    from { background-position: 0 0; }
+    to { background-position: 0 500px; }
+}
+
+.page {
+    display: none;
+    padding: 30px;
+    min-height: 100vh;
+}
+.active {
+    display: block;
+}
+
+/* HOME */
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.candy-box {
+    background: #ff4d4d;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.candy-box:hover {
+    transform: scale(1.08);
+}
+
+/* BACK */
+.back-btn {
+    cursor: pointer;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+.product {
+    background: white;
+    color: #b30000;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+}
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+.product button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #b30000;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 260px;
+}
+
+/* CART */
+.cart-bauble {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at top left, #ff9a9a, #c40000);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+}
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: gold;
+    color: #b30000;
+    font-size: 13px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    z-index: 9500;
+}
+.modal-content {
+    background: linear-gradient(180deg, #ff4d4d, #8b0000);
+    padding: 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.cart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.cart-list li {
+    background: rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+/* 🛒 FLY IMAGE */
+.fly-image {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    z-index: 9999;
+    pointer-events: none;
+    transition: transform 0.8s ease, opacity 0.8s;
+}
+
+/* ✅ Nice buttons */
+.btn-row{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:15px;
+    flex-wrap: wrap;
+}
+.btn{
+    border:none;
+    padding:12px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:700;
+    letter-spacing:0.3px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    color:white;
+}
+.btn:active{ transform: scale(0.98); }
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+.btn-primary{
+    background: linear-gradient(180deg, #ffd36e, #ffb000);
+    color:#7a0000;
+    box-shadow: 0 12px 25px rgba(255, 200, 0, 0.25);
+}
+.btn-secondary{
+    background: linear-gradient(180deg, #ffffff, #ffd6d6);
+    color:#8b0000;
+}
+
+/* ✅ Fullscreen check overlay (NO text) */
+.success-overlay{
+    position: fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index: 10000;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+}
+.check-circle{
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top left, #b7ffca, #16b35c);
+    box-shadow: 0 25px 60px rgba(22,179,92,0.40);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform: scale(0.8);
+    opacity: 0;
+    animation: popIn .35s ease forwards;
+}
+.check-circle span{
+    font-size: 92px;
+    line-height: 1;
+    color:#083b1f;
+}
+@keyframes popIn{
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 🎊 Confetti */
+.confetti{
+    position:absolute;
+    top:-12px;
+    width: 10px;
+    height: 16px;
+    border-radius: 3px;
+    opacity: 0.95;
+    animation: fall 1.4s linear forwards;
+    transform: translateY(-30px) rotate(0deg);
+}
+@keyframes fall{
+    to{
+        transform: translateY(120vh) rotate(720deg);
+        opacity: 1;
+    }
+}
+
+/* ✅ MOBILE ADAPTATION */
+@media (max-width: 600px) {
+    .page { padding: 16px; }
+    h1 { font-size: 28px; margin: 10px 0; }
+    h2 { font-size: 16px; margin: 6px 0 10px; }
+
+    .home-grid { gap: 14px; margin-top: 18px; }
+    .candy-box { padding: 22px; font-size: 20px; border-radius: 18px; }
+
+    .products { grid-template-columns: 1fr; gap: 14px; }
+    .product { padding: 12px; border-radius: 18px; }
+    .product img { height: 200px; border-radius: 14px; }
+    .product h3 { margin: 10px 0 6px; font-size: 18px; }
+    .product button { width: 100%; max-width: none; padding: 12px 16px; }
+
+    .back-btn { font-size: 16px; padding: 8px 0; }
+    .modal { padding: 12px; }
+    .modal-content { padding: 18px; border-radius: 22px; max-width: 520px; }
+
+    .btn-row { gap: 10px; }
+    .btn { width: 100%; max-width: 420px; padding: 12px 14px; }
+
+    .cart-bauble { bottom: 14px; width: 58px; height: 58px; }
+    .check-circle { width: 140px; height: 140px; }
+    .check-circle span { font-size: 82px; }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+    h1 { font-size: 24px; }
+    .candy-box { font-size: 18px; padding: 18px; }
+    .product img { height: 185px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <h1>🎄Christmas Candy🎄</h1>
+    <h2>Choose a category</h2>
+    <div class="home-grid">
+        <div class="candy-box" onclick="openShop('chocolate')">🍫 Chocolate</div>
+        <div class="candy-box" onclick="openShop('gummies')">🍬 Gummies</div>
+        <div class="candy-box" onclick="openShop('cookies')">🍪 Cookies</div>
+        <div class="candy-box" onclick="openShop('lollipops')">🍭 Lollipops</div>
+    </div>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="page">
+    <div class="back-btn" onclick="goHome()">⬅ Back</div>
+    <h1 id="shopTitle"></h1>
+    <div class="products" id="products"></div>
+</div>
+
+<!-- CART -->
+<div class="cart-bauble" id="cartBauble" onclick="openCart()">
+    🛒
+    <div class="cart-count" id="count">0</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h2>🎁 Your Cart</h2>
+        <ul id="cartItems" class="cart-list"></ul>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="getInsights()">✨ Get insights</button>
+            <button class="btn btn-secondary" onclick="closeCart()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Fullscreen check + confetti (NO text) -->
+<div id="successOverlay" class="success-overlay" onclick="hideSuccess()">
+    <div class="check-circle" onclick="event.stopPropagation()"><span>✔</span></div>
+</div>
+
+<script>
+/* ✅ UPDATED PRODUCTS BY CATEGORY */
+const productsData = [
+    // CHOCOLATE
+    {name:'Kinder Chocolate', category:'chocolate', img:'https://i.pinimg.com/1200x/31/a3/b5/31a3b59ef6722b7285b0887be223f1b0.jpg'},
+    {name:'Milka', category:'chocolate', img:'https://i.pinimg.com/1200x/17/04/d0/1704d0cf60a3a4cfe1168bd85738f9d2.jpg'},
+    {name:'Ferrero Rocher', category:'chocolate', img:'https://i.pinimg.com/736x/92/56/4b/92564ba590383aa9c9a6fb1e11622c7b.jpg'},
+    {name:'Kinder Bueno', category:'chocolate', img:'https://i.pinimg.com/736x/e5/70/f9/e570f908e5846cad69ce9ab365b0e364.jpg'},
+    {name:'Lindt', category:'chocolate', img:'https://i.pinimg.com/736x/19/02/97/19029786de600863ad16b39461e83547.jpg'},
+    {name:'Toblerone', category:'chocolate', img:'https://i.pinimg.com/1200x/de/05/e0/de05e0ed02018be41d8c1d1e951d3610.jpg'},
+
+    // GUMMIES
+    {name:'Haribo Goldbears', category:'gummies', img:'https://i.pinimg.com/1200x/a3/d5/96/a3d596027784a9d24c4388a8f4712654.jpg'},
+    {name:'Sour Patch Kids', category:'gummies', img:'https://i.pinimg.com/1200x/11/c0/f4/11c0f45cc981de1e7664fe02989665a5.jpg'},
+    {name:'Gummy Worms', category:'gummies', img:'https://i.pinimg.com/1200x/ff/58/2f/ff582f1e57bd1d086691950d7e1aff1a.jpg'},
+    {name:'Fruit Gummies', category:'gummies', img:'https://i.pinimg.com/1200x/c7/3d/0f/c73d0ffd4139f99035a0dcc0729ef7f1.jpg'},
+    {name:'Cola Gummies', category:'gummies', img:'https://i.pinimg.com/1200x/86/1c/b8/861cb88a036ff16946cb7218b09ba1d2.jpg'},
+    {name:'Sour Bears', category:'gummies', img:'https://i.pinimg.com/1200x/4a/99/c4/4a99c44e54e8aa80d670bd2205be8b3a.jpg'},
+
+    // COOKIES
+    {name:'Oreo', category:'cookies', img:'https://i.pinimg.com/736x/d1/df/d7/d1dfd787e290086b098067e959c4cfa4.jpg'},
+    {name:'Gingerbread', category:'cookies', img:'https://i.pinimg.com/1200x/54/7d/77/547d772d2efc47a42f5ae8b9f8760262.jpg'},
+    {name:'Butter Cookies', category:'cookies', img:'https://i.pinimg.com/1200x/fa/dd/4f/fadd4feccf7d15351e6fccb15fbaf9a3.jpg'},
+    {name:'Chocolate Chip', category:'cookies', img:'https://i.pinimg.com/1200x/6f/a2/12/6fa212044776edcbc44b34687fc6e8e4.jpg'},
+    {name:'Christmas Cookies', category:'cookies', img:'https://i.pinimg.com/1200x/8d/ee/1a/8dee1a215807a2c129e6fd13e9927362.jpg'},
+    {name:'Vanilla Cookies', category:'cookies', img:'https://i.pinimg.com/1200x/96/73/fc/9673fc20815c8b311058469139dd02a1.jpg'},
+
+    // LOLLIPOPS
+    {name:'Chupa Chups', category:'lollipops', img:'https://i.pinimg.com/1200x/6c/f3/f2/6cf3f23f242884a02987fde095fe5b23.jpg'},
+    {name:'Candy Cane', category:'lollipops', img:'https://i.pinimg.com/736x/4b/7a/0d/4b7a0d07140564d428753e4cfce55fa1.jpg'},
+    {name:'Rainbow Lollipop', category:'lollipops', img:'https://i.pinimg.com/736x/eb/0c/71/eb0c713f5b3fb079a8f66b35a0d40cf9.jpg'},
+    {name:'Heart Lollipop', category:'lollipops', img:'https://i.pinimg.com/736x/8e/1f/57/8e1f570b7341592e38882adeea478aa8.jpg'},
+    {name:'Swirl Pop', category:'lollipops', img:'https://i.pinimg.com/736x/82/9e/89/829e8975245fd76ef82e0fbeb927d845.jpg'},
+    {name:'Mini Pops', category:'lollipops', img:'https://i.pinimg.com/1200x/9d/0c/68/9d0c68406ddd1fd960f6e57b2130957c.jpg'}
+];
+
+let cart = [];
+
+/* Pages */
+function openShop(category) {
+    home.classList.remove('active');
+    shop.classList.add('active');
+    cartBauble.style.display = 'flex';
+    shopTitle.innerText = category.toUpperCase();
+    products.innerHTML = "";
+
+    productsData.filter(p => p.category === category).forEach(p => {
+        products.innerHTML += `
+        <div class="product">
+            <img src="${p.img}">
+            <h3>${p.name}</h3>
+            <button onclick="addToCart('${p.name}', this.parentElement.querySelector('img'))">
+                Add to cart
+            </button>
+        </div>`;
+    });
+}
+
+function goHome() {
+    shop.classList.remove('active');
+    home.classList.add('active');
+    cartBauble.style.display = 'none';
+}
+
+/* Cart */
+function addToCart(item, imgEl) {
+    cart.push(item);
+    count.innerText = cart.length;
+
+    const flyImg = imgEl.cloneNode(true);
+    const start = imgEl.getBoundingClientRect();
+    const end = cartBauble.getBoundingClientRect();
+
+    flyImg.classList.add('fly-image');
+    flyImg.style.left = start.left + 'px';
+    flyImg.style.top = start.top + 'px';
+
+    document.body.appendChild(flyImg);
+
+    requestAnimationFrame(() => {
+        flyImg.style.transform = `
+            translate(${end.left - start.left}px, ${end.top - start.top}px)
+            scale(0.1)
+        `;
+        flyImg.style.opacity = '0';
+    });
+
+    setTimeout(() => flyImg.remove(), 800);
+}
+
+function openCart() {
+    modal.style.display = 'flex';
+    cartItems.innerHTML = cart.map(i => `<li>${i}</li>`).join('');
+}
+function closeCart() {
+    modal.style.display = 'none';
+}
+
+/* ✅ Insights -> ONLY check + confetti (no text) */
+function getInsights() {
+    if (cart.length === 0) {
+        alert("🛒 Your cart is empty!");
+        return;
+    }
+    showSuccess();
+}
+
+function showSuccess() {
+    modal.style.display = 'none';
+    successOverlay.style.display = 'flex';
+    confettiBurst(160);
+    setTimeout(hideSuccess, 1300);
+}
+
+function hideSuccess() {
+    successOverlay.style.display = 'none';
+}
+
+/* Confetti generator */
+function confettiBurst(amount = 140) {
+    const overlay = document.getElementById("successOverlay");
+    const colors = ["#ffd36e","#ff4d4d","#ffffff","#7CFFB2","#9ad0ff","#ff9af3","#c7ff3b"];
+
+    for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = (Math.random() * 100) + "vw";
+        piece.style.animationDuration = (1.0 + Math.random() * 1.4) + "s";
+        piece.style.width = (6 + Math.random() * 10) + "px";
+        piece.style.height = (10 + Math.random() * 18) + "px";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.transform = `translateY(-30px) rotate(${Math.random()*180}deg)`;
+        piece.style.opacity = (0.75 + Math.random() * 0.25).toFixed(2);
+
+        overlay.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+    }
+}
+
+/* Close overlay with ESC */
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && successOverlay.style.display === "flex") {
+        hideSuccess();
+    }
+});
+</script>
+
+</body>
+</html>
